@@ -20,10 +20,10 @@ In-memory requests and fluent response assertions for applications built with `p
 <a id="install"></a>
 ## <picture><img src=".github/assets/icons/terminal.svg" width="22" height="22" alt=""></picture> Install
 
-Projects created with `pam init my-api --template http` already require it as a dev dependency. Elsewhere:
+Add it as a development dependency, with PHPUnit if the project does not have it yet (projects from `pam init my-api --template api` do):
 
 ```sh
-pam composer require --dev pushinbr/pam-http-testing
+pam composer require --dev pushinbr/pam-http-testing phpunit/phpunit
 pam test
 ```
 
@@ -35,7 +35,7 @@ pam test
 
 declare(strict_types=1);
 
-use Pam\App;
+use Nimbus\App;
 use Pam\Http\Request;
 use Pam\Http\Response;
 use Pam\Http\Testing\TestClient;
@@ -45,18 +45,21 @@ final class ApplicationTest extends TestCase
 {
     public function test_ping_endpoint(): void
     {
-        $app = new App(discoverPackages: false);
+        $app = new App();
         $app->get('/api/ping', static fn (Request $request, Response $response): Response => $response->json(['message' => 'pong']));
 
         (new TestClient($app))
             ->get('/api/ping')
             ->assertSuccessful()
             ->assertJson(['message' => 'pong']);
+
+        // The assertions throw on failure; count them so PHPUnit does not report the test as risky.
+        $this->addToAssertionCount(1);
     }
 }
 ```
 
-Run it with `pam test`. The old `Pam\Testing\TestClient` and `Pam\Testing\TestResponse` names remain available as aliases.
+Run it with `pam test`. The client accepts any `Pam\Contracts\Http\ApplicationInterface`: `Nimbus\App` above, the application a Nimbus project returns from `bootstrap/app.php` (`new TestClient(require __DIR__ . '/../bootstrap/app.php')`), or `Pam\App` from the older `pushinbr/pam-http`. The old `Pam\Testing\TestClient` and `Pam\Testing\TestResponse` names remain available as aliases.
 
 <a id="what-you-can-build"></a>
 ## <picture><img src=".github/assets/icons/sparkle.svg" width="22" height="22" alt=""></picture> What you can build
