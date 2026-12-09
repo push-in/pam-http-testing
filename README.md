@@ -41,7 +41,7 @@ use Pam\Http\Response;
 use Pam\Http\Testing\TestClient;
 use PHPUnit\Framework\TestCase;
 
-final class ApplicationTest extends TestCase
+final class PingTest extends TestCase
 {
     public function test_ping_endpoint(): void
     {
@@ -59,7 +59,7 @@ final class ApplicationTest extends TestCase
 }
 ```
 
-Run it with `pam test`. The client accepts any `Pam\Contracts\Http\ApplicationInterface`: `Nimbus\App` above, the application a Nimbus project returns from `bootstrap/app.php` (`new TestClient(require __DIR__ . '/../bootstrap/app.php')`), or `Pam\App` from the older `pushinbr/pam-http`. The old `Pam\Testing\TestClient` and `Pam\Testing\TestResponse` names remain available as aliases.
+Save it as `tests/PingTest.php` and run `pam test`. The client accepts any `Pam\Contracts\Http\ApplicationInterface`: `Nimbus\App` above, the application a Nimbus project returns from `bootstrap/app.php` (`new TestClient(require __DIR__ . '/../bootstrap/app.php')`), or `Pam\App` from the older `pushinbr/pam-http`. The old `Pam\Testing\TestClient` and `Pam\Testing\TestResponse` names remain available as aliases.
 
 <a id="what-you-can-build"></a>
 ## <picture><img src=".github/assets/icons/sparkle.svg" width="22" height="22" alt=""></picture> What you can build
